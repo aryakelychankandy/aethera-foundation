@@ -1,0 +1,197 @@
+/*
+ * base.css — copied verbatim from the uploaded landing page (index.html).
+ * This is the visual source of truth. Do not edit these rules;
+ * extend the system in components.css instead.
+ */
+
+/* ---------- Base / reset (Tailwind preflight equivalent) ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  border: 0 solid;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --background: #ffffff;
+  --black: #000000;
+  --gray: #6F6F6F;
+  --white: #FFFFFF;
+  --font-display: 'Instrument Serif', serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--background);
+  color: var(--black);
+  line-height: inherit;
+}
+
+a { color: inherit; text-decoration: inherit; }
+button { font: inherit; color: inherit; background: transparent; cursor: pointer; }
+ul { list-style: none; }
+video { display: block; max-width: 100%; }
+
+/* ---------- theme.css equivalent: animations ---------- */
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-rise         { animation: fade-rise 0.8s ease-out both; }
+.animate-fade-rise-delay   { animation: fade-rise 0.8s ease-out 0.2s both; }
+.animate-fade-rise-delay-2 { animation: fade-rise 0.8s ease-out 0.4s both; }
+
+/* ---------- Layout structure ---------- */
+.container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Background video layer (z-0) */
+.video-layer {
+  position: absolute;
+  inset: auto 0 0 0;
+  top: 300px;
+  z-index: 0;
+}
+
+.video-layer video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+/* Gradient overlay: from-background via-transparent to-background */
+.gradient-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* bottom stop softened from solid white to 30% white so the video stays visible */
+  background-image: linear-gradient(to bottom, var(--background), transparent, rgba(255, 255, 255, 0.3));
+}
+
+/* ---------- Navigation (z-10) ---------- */
+.nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2rem;           /* px-8 py-6 */
+  max-width: 80rem;               /* max-w-7xl */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.875rem;            /* text-3xl */
+  line-height: 2.25rem;
+  letter-spacing: -0.025em;       /* tracking-tight */
+  color: #000000;
+}
+
+.logo sup {
+  font-size: 0.75rem;             /* text-xs */
+  line-height: 1;
+  vertical-align: super;
+}
+
+.menu {
+  display: none;
+  align-items: center;
+  gap: 2rem;
+}
+
+.menu a {
+  font-size: 0.875rem;            /* text-sm */
+  line-height: 1.25rem;
+  color: #6F6F6F;
+  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menu a:hover { color: #000000; }
+.menu a.active { color: #000000; }
+
+.btn {
+  display: inline-block;
+  border-radius: 9999px;          /* rounded-full */
+  background: #000000;
+  color: #FFFFFF;
+  transition: scale 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn:hover { scale: 1.03; }
+
+.btn-nav {
+  padding: 0.625rem 1.5rem;       /* px-6 py-2.5 */
+  font-size: 0.875rem;            /* text-sm */
+  line-height: 1.25rem;
+}
+
+/* ---------- Hero (z-10) ---------- */
+.hero {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-left: 1.5rem;           /* px-6 */
+  padding-right: 1.5rem;
+  padding-top: calc(8rem - 75px);
+  padding-bottom: 10rem;          /* pb-40 */
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-weight: 400;               /* font-normal */
+  font-size: 3rem;                /* text-5xl */
+  line-height: 0.95;
+  letter-spacing: -2.46px;
+  max-width: 80rem;               /* max-w-7xl */
+  color: #000000;
+}
+
+.headline em {
+  font-style: italic;
+  color: #6F6F6F;
+}
+
+.description {
+  font-size: 1rem;                /* text-base */
+  line-height: 1.625;             /* leading-relaxed */
+  max-width: 42rem;               /* max-w-2xl */
+  margin-top: 2rem;               /* mt-8 */
+  color: #6F6F6F;
+}
+
+.btn-hero {
+  padding: 1.25rem 3.5rem;        /* px-14 py-5 */
+  font-size: 1rem;                /* text-base */
+  line-height: 1.5rem;
+  margin-top: 3rem;               /* mt-12 */
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 640px) {         /* sm */
+  .headline { font-size: 4.5rem; }  /* sm:text-7xl */
+  .description { font-size: 1.125rem; line-height: 1.625; } /* sm:text-lg */
+}
+
+@media (min-width: 768px) {         /* md */
+  .headline { font-size: 6rem; }    /* md:text-8xl */
+  .menu { display: flex; }
+}
